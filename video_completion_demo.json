@@ -1,0 +1,12 @@
+{
+  "title": "Run Video Completion Demo",
+  "run": [
+    {
+      "method": "shell.run",
+      "params": {
+        "message": "{{if_windows}}env\\\\Scripts\\\\python inference_propainter.py --video inputs/video_completion/running_car.mp4 --mask inputs/video_completion/mask_square.png --height 240 --width 432{{endif_windows}}{{if_not_windows}}env/bin/python inference_propainter.py --video inputs/video_completion/running_car.mp4 --mask inputs/video_completion/mask_square.png --height 240 --width 432{{endif_not_windows}}",
+        "path": "{{dir}}/ProPainter"
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Run Object Removal Demo",
+  "run": [
+    {
+      "method": "shell.run",
+      "params": {
+        "message": "{{if_windows}}env\\\\Scripts\\\\python inference_propainter.py --video inputs/object_removal/bmx-trees --mask inputs/object_removal/bmx-trees_mask{{endif_windows}}{{if_not_windows}}env/bin/python inference_propainter.py --video inputs/object_removal/bmx-trees --mask inputs/object_removal/bmx-trees_mask{{endif_not_windows}}",
+        "path": "{{dir}}/ProPainter"
+      }
+    }
+  ]
+}

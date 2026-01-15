@@ -1,0 +1,41 @@
+{
+  "title": "Install ProPainter",
+  "description": "Clone repo + create venv + install deps",
+  "run": [
+    {
+      "method": "shell.run",
+      "params": {
+        "message": "git clone https://github.com/sczhou/ProPainter.git",
+        "path": "{{dir}}"
+      }
+    },
+    {
+      "method": "shell.run",
+      "params": {
+        "message": "python -m venv env",
+        "path": "{{dir}}/ProPainter"
+      }
+    },
+    {
+      "method": "shell.run",
+      "params": {
+        "message": "{{if_windows}}env\\\\Scripts\\\\python -m pip install --upgrade pip{{endif_windows}}{{if_not_windows}}env/bin/python -m pip install --upgrade pip{{endif_not_windows}}",
+        "path": "{{dir}}/ProPainter"
+      }
+    },
+    {
+      "method": "shell.run",
+      "params": {
+        "message": "{{if_windows}}env\\\\Scripts\\\\pip install -r requirements.txt{{endif_windows}}{{if_not_windows}}env/bin/pip install -r requirements.txt{{endif_not_windows}}",
+        "path": "{{dir}}/ProPainter"
+      }
+    },
+    {
+      "method": "notify",
+      "params": {
+        "type": "success",
+        "message": "Installed. Next: run one of the demo buttons. (Weights may auto-download on first run; README also links manual weights.)"
+      }
+    }
+  ]
+}
